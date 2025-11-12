@@ -11,3 +11,15 @@ Requests of the implemented API should work with the local DB (take data from DB
 Public API: https://rickandmortyapi.com/documentation
 Use Celery as a task scheduler for data synchronization for Rick & Morty API.
 Python, Django/Flask/FastAPI, ORM, PostgreSQL.
+
+### How to run
+
+- Create venv: `python -m venv venv`
+- Activate it: `source venv/bin/activate` (macOS/Linux) `.\venv\Scripts\activate` (для Windows)
+- Install requirements: `pip install -r requirements.txt`
+- Run migrations: `python manage.py migrate`
+- Run Redis Server: `docker run -d -p 6379:6379 redis`
+- Run celery for tasks handling: `celery -A rick_and_morty worker -l INFO`
+- Run celery beat for task scheduling: `celery -A rick_and_morty beat -l INFO --schedule`
+- Create schedule for running sync in DB (Ймовірно, це робиться через Celery Beat або Django Admin)
+- Run app: `python manage.py runserver`
