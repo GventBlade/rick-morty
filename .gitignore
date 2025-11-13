@@ -1,3 +1,5 @@
 .venv
+.DB_Store
 **__pycache__
 .idea
+.env

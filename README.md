@@ -17,6 +17,8 @@ Python, Django/Flask/FastAPI, ORM, PostgreSQL.
 - Create venv: `python -m venv venv`
 - Activate it: `source venv/bin/activate` (macOS/Linux) `.\venv\Scripts\activate` (для Windows)
 - Install requirements: `pip install -r requirements.txt`
+- Create new Postgres DB & USER
+- Copy .env.sample -> .env and populate with all required data
 - Run migrations: `python manage.py migrate`
 - Run Redis Server: `docker run -d -p 6379:6379 redis`
 - Run celery for tasks handling: `celery -A rick_and_morty worker -l INFO`
